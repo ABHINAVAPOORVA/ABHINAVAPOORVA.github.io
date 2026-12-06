@@ -244,7 +244,7 @@ main{position:relative;width:100%;overflow-x:hidden}
     <ul class="vl" id="vl"></ul>
     <div class="feat">
       <blockquote><p class="qt" id="qt"></p><footer class="lbl" id="qf"></footer></blockquote>
-      <figure class="lq ph" role="img" aria-label="Focus area visual" data-scale="22" id="vph"><img src="assets/focus-01.webp" alt=""></figure>
+      <figure class="lq ph" role="img" aria-label="Focus area visual" data-scale="22" id="vph"><img src="focus-01.webp" alt=""></figure>
     </div>
   </div>
 </section>
@@ -274,7 +274,7 @@ main{position:relative;width:100%;overflow-x:hidden}
     <nav aria-label="Social"><ul class="soc">
       <li><a href="https://www.linkedin.com/in/abhinav-apurv-00b26a226" target="_blank" rel="noreferrer noopener">LinkedIn</a></li>
       <li><a href="https://github.com/ABHINAVAPOORVA" target="_blank" rel="noreferrer noopener">GitHub</a></li>
-      <li><a href="assets/Abhinav_Apurv_Resume.pdf" target="_blank" rel="noreferrer noopener">Résumé</a></li>
+      <li><a href="Abhinav_Apurv_Resume.pdf" target="_blank" rel="noreferrer noopener">Résumé</a></li>
     </ul></nav>
     <p class="lbl">© 2026 Abhinav Apurv</p>
   </div>
@@ -321,7 +321,7 @@ const PRINCIPLES=[
 ["Public data, real constraints","Open datasets like PTB-XL and PhysioNet, with the limits of low-resource hospitals baked in from day one."],
 ["Algorithms before frameworks","Graph colouring, shortest paths, dynamic programming. Knowing why the method works beats knowing which library calls it."],
 ["Design is part of the build","I sketch the interface in Figma before I write the code, so the system ends up usable as well as correct."]];
-/* EDIT: confirm years and outcomes; add your Higgsfield stills as assets/work-0N.webp */
+/* EDIT: confirm years and outcomes; add your Higgsfield stills as work-0N.webp */
 const WORK=[
 ["OmniCardia-Edge","Medical AI · PBL team project","2026","AUROC 0.9486","A federated ECG model for high-volume hospitals: a ResNet classifier, artifact-aware signal quality, and training across sites without sharing patient data."],
 ["ExamShield","AI monitoring + planning","2026","30 algorithms","An exam monitoring and planning system with a glass UI, powered by 30 classic algorithms, from greedy graph colouring and Dijkstra to KMP and 0/1 knapsack."],
@@ -330,14 +330,14 @@ const WORK=[
 ["LegalLink36","C++17 · Algorithms","2026","34 algorithms","Legal evidence search and case linkage in C++: phrase search across records, shortest citation paths between cases, and evidence review under a time budget."]];
 const STATS=[["0.9486","Macro AUROC, internal validation"],["4.1M","Parameters in my ECG classifier"],["30","Classic algorithms powering ExamShield"],["2029","Graduating, B.Tech CSE (AI/ML)"]];
 const FOCUS=[
-["Medical AI","ECG · biosignals · federated learning","A model that only works inside one hospital's data isn't medicine. I'm building ECG systems that learn across sites and still run on cheap hardware.","assets/focus-01.webp"],
-["Algorithms","Graphs · greedy · dynamic programming","The fastest fix is usually the right algorithm. ExamShield runs on 30 of them, and its whole timetable comes from one well-placed graph colouring.","assets/focus-02.webp"],
-["Design & Web","Figma · HTML · CSS","I care how it feels as much as how it scores. Every project ships with an interface I designed myself.","assets/focus-03.webp"]];
+["Medical AI","ECG · biosignals · federated learning","A model that only works inside one hospital's data isn't medicine. I'm building ECG systems that learn across sites and still run on cheap hardware.","focus-01.webp"],
+["Algorithms","Graphs · greedy · dynamic programming","The fastest fix is usually the right algorithm. ExamShield runs on 30 of them, and its whole timetable comes from one well-placed graph colouring.","focus-02.webp"],
+["Design & Web","Figma · HTML · CSS","I care how it feels as much as how it scores. Every project ships with an interface I designed myself.","focus-03.webp"]];
 
 /* ---------- render ---------- */
 $("#track").innerHTML=[...WORDS,...WORDS].map(w=>`<span class="disp">${esc(w)}</span>`).join("");
 $("#pr").innerHTML=PRINCIPLES.map((p,i)=>`<li class="rv" style="--y:40px;--d:${i*90}ms"><span class="h3 n">0${i+1}</span><div><h3 class="h3">${esc(p[0])}</h3><p>${esc(p[1])}</p></div></li>`).join("");
-$("#works").innerHTML=WORK.map((v,i)=>`<li class="rv" style="--y:60px;--t:620ms;--d:${i%2?120:0}ms"><article class="card"><figure class="lq" role="img" aria-label="${esc(v[0])}" data-scale="28"><img src="assets/work-0${i+1}.webp" alt=""><span class="phl">${esc(v[0])}</span></figure><div class="crow"><div><h3 class="h3">${esc(v[0])}</h3><p>${esc(v[4])}</p></div><div class="r"><p class="lbl">${esc(v[2])}</p><p class="lbl oc">${esc(v[3])}</p></div></div><p class="lbl cat">${esc(v[1])}</p></article></li>`).join("");
+$("#works").innerHTML=WORK.map((v,i)=>`<li class="rv" style="--y:60px;--t:620ms;--d:${i%2?120:0}ms"><article class="card"><figure class="lq" role="img" aria-label="${esc(v[0])}" data-scale="28"><img src="work-0${i+1}.webp" alt=""><span class="phl">${esc(v[0])}</span></figure><div class="crow"><div><h3 class="h3">${esc(v[0])}</h3><p>${esc(v[4])}</p></div><div class="r"><p class="lbl">${esc(v[2])}</p><p class="lbl oc">${esc(v[3])}</p></div></div><p class="lbl cat">${esc(v[1])}</p></article></li>`).join("");
 $("#stats").innerHTML=STATS.map((s,i)=>`<div class="rv" style="--y:40px;--d:${i*110}ms"><dd class="disp">${esc(s[0])}</dd><dt>${esc(s[1])}</dt></div>`).join("");
 $("#vl").innerHTML=FOCUS.map((f,i)=>`<li><button data-i="${i}" type="button"><span class="ix">0${i+1}</span><span><span class="h3 nm" style="display:block">${esc(f[0])}</span><span class="lbl ro" style="display:block">${esc(f[1])}</span></span><span class="bar"></span></button></li>`).join("");
 
