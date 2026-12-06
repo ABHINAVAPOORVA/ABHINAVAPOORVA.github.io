@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhinav Apurv</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: cinematic personal one-pager, dark and loud
+   IDEA a film title sequence: giant red surname, portrait in front, credits rolling below
+   PICTURE the two-line name with the portrait (Higgsfield video) composited over it
+   COLOUR near-black #08080a, bone #f3f1ea, signal red #ff3b1d
+   TYPE Anton display + Onest text
+   LAYOUT rem grid scaled to viewport; hero full screen, sections stacked full width */
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+img,video{display:block;max-width:100%}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+:root{color-scheme:dark;--font-display:"Anton",Impact,"Arial Narrow",sans-serif;--font-sans:"Onest",system-ui,sans-serif;
+--background:#08080a;--foreground:#f3f1ea;--surface:#111114;--surface-2:#17171b;--muted:#807f78;--line:rgba(243,241,234,.1);--line-strong:rgba(243,241,234,.22);--accent:#ff3b1d;--accent-2:#ff6a3d;
+--gutter:2.5rem;--section:9rem;--expo:cubic-bezier(.16,1,.3,1);--quart:cubic-bezier(.165,.84,.44,1)}
+html{font-size:16px;background:#08080a}
+@media (max-width:1920px){html{font-size:.833333vw}}
+@media (max-width:1440px){html{font-size:1.111111vw}}
+@media (max-width:1024px){html{font-size:1.5625vw}}
+@media (max-width:640px){html{font-size:4.444444vw}:root{--gutter:16px}}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:#08080a;color:#f3f1ea;font-family:var(--font-sans);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+::selection{background:#ff3b1d;color:#08080a}
+main{position:relative;width:100%;overflow-x:hidden}
+.disp{font-family:var(--font-display);font-weight:400;text-transform:uppercase;letter-spacing:-.01em}
+.eyebrow{display:flex;align-items:center;gap:.75rem;font-size:.8125rem;line-height:1.2;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
+.eyebrow::before{content:"";width:.5rem;height:.5rem;border-radius:9999px;background:var(--accent);flex:none}
+.sec{padding:var(--section) var(--gutter)}
+.h2{font-size:3.25rem;line-height:.95}
+@media (min-width:640px){.h2{font-size:5rem}}
+.lead{font-size:1.375rem;line-height:1.45;color:var(--muted)}
+.h3{font-family:var(--font-sans);font-size:1.75rem;line-height:1.15;font-weight:600;letter-spacing:-.01em}
+.lbl{font-size:.8125rem;line-height:1.2;text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
+/* reveals */
+.rv{opacity:0;transform:translateY(var(--y,16px));transition:opacity var(--t,560ms) var(--expo),transform var(--t,560ms) var(--expo);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.w>span{display:inline-block;transform:translateY(110%);opacity:0;transition:transform 880ms var(--expo),opacity 880ms var(--expo);transition-delay:var(--d,0ms)}
+.in .w>span{transform:none;opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#pre{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:.75rem;padding:var(--gutter);transition:transform 650ms cubic-bezier(.22,1,.36,1)}
+#pre::before{content:"";position:absolute;inset:0;z-index:-10;background:var(--background)}
+#pre .pl{transition:opacity 300ms ease}
+#pre.fade .pl{opacity:0}
+#pre.up{transform:translateY(-100%)}
+#pre.done{pointer-events:none;visibility:hidden}
+.pre-name{font-size:1.75rem;line-height:1}
+.pre-num{font-size:7.5rem;line-height:1;font-variant-numeric:tabular-nums}
+.pre-num b{font-weight:400;color:var(--accent)}
+@media (min-width:640px){#pre{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:1rem}}
+</style>
+<div id="pre">
+  <p class="pl pre-name disp">Abhinav Apurv</p>
+  <p class="pl pre-num disp"><span id="count">0</span><b>%</b></p>
+</div>
+
+<style>
+.hdr{position:fixed;inset-inline:0;top:0;z-index:60;pointer-events:none}
+.hdr{transition:background 300ms ease,border-color 300ms ease;border-bottom:1px solid transparent}
+.hdr.solid{background:rgba(8,8,10,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:var(--line)}
+.nav{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;padding:1.5rem var(--gutter)}
+.logo{display:flex;align-items:center;gap:.75rem}
+.mono{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:9999px;border:1px solid var(--line-strong);font-weight:600;letter-spacing:-.01em;font-size:.9375rem;background:rgba(8,8,10,.4);backdrop-filter:blur(6px)}
+.logo-n{display:none;font-size:.8125rem;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
+.links{display:none;gap:2.5rem}
+.links a{position:relative;font-size:.8125rem;font-weight:500;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);transition:color 340ms ease-out}
+.links a::after{content:"";position:absolute;bottom:-.25rem;left:0;height:1px;width:0;background:var(--accent);transition:width 340ms ease-out}
+.links a:hover,.links a:focus-visible{color:var(--foreground)}
+.links a:hover::after,.links a:focus-visible::after{width:100%}
+.burger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.375rem;width:2.5rem;height:2.5rem;position:relative;z-index:70}
+.burger i{display:block;height:.125rem;width:1.5rem;background:var(--foreground);transition:transform 340ms ease-out,opacity 340ms ease-out}
+.open .burger i:nth-child(1){transform:translateY(.5rem) rotate(45deg)}
+.open .burger i:nth-child(2){opacity:0}
+.open .burger i:nth-child(3){transform:translateY(-.5rem) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:55;background:var(--background);display:flex;flex-direction:column;justify-content:center;padding-inline:var(--gutter);opacity:0;visibility:hidden;transition:opacity 450ms ease-out,visibility 0s 450ms}
+.open .menu{opacity:1;visibility:visible;transition:opacity 450ms ease-out}
+.menu ul{display:flex;flex-direction:column;gap:1rem}
+.menu a{display:inline-block;font-size:3.25rem;line-height:1;opacity:0;transform:translateY(48px);transition:transform 420ms ease-out,opacity 420ms ease-out;transition-delay:var(--d)}
+.open .menu a{opacity:1;transform:none}
+@media (min-width:640px){.logo-n{display:block}}
+@media (min-width:768px){.links{display:flex}.burger,.menu{display:none}}
+</style>
+<header class="hdr" id="hdr">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#top"><span class="mono">AA</span><span class="logo-n">Abhinav Apurv</span></a>
+    <ul class="links">
+      <li><a href="#story">Story</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#numbers">Numbers</a></li>
+      <li><a href="#focus">Focus</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </nav>
+  <div class="menu" id="menu">
+    <ul>
+      <li><a class="disp" href="#story" style="--d:120ms">Story</a></li>
+      <li><a class="disp" href="#work" style="--d:180ms">Work</a></li>
+      <li><a class="disp" href="#numbers" style="--d:240ms">Numbers</a></li>
+      <li><a class="disp" href="#focus" style="--d:300ms">Focus</a></li>
+      <li><a class="disp" href="#contact" style="--d:360ms">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<style>
+.hero{position:relative;display:flex;flex-direction:column;min-height:100svh;overflow:hidden}
+.top{position:relative;z-index:30;display:flex;flex-direction:column;gap:2rem;padding:7rem var(--gutter) 0}
+.roles{font-size:1.75rem;line-height:1.05}
+.roles .w{display:block}
+.roles .w>span{transition-duration:760ms}
+.desc{max-width:26rem;color:var(--muted)}
+.port{position:absolute;z-index:20;bottom:0;left:50%;transform:translateX(-50%);height:86vh;width:80vw;pointer-events:none}
+.port .lq{width:100%;height:100%;pointer-events:auto;background:none}
+.port .lq img,.port .lq video{object-position:center bottom}
+.sil{position:absolute;inset:0;width:100%;height:100%}
+.base{position:absolute;inset-inline:0;bottom:0;z-index:20;height:14vh;background:linear-gradient(to bottom,transparent,#08080a);pointer-events:none}
+.name{position:absolute;z-index:10;inset-inline:0;bottom:0;transform:translateY(6%);display:flex;flex-direction:column;align-items:center;color:var(--accent);line-height:.78;font-size:min(13rem,27vw)}
+.name .ln{display:block;white-space:nowrap;overflow:hidden;padding-top:.04em}
+.name .ln span{display:inline-block;transform:translateY(100%);opacity:0;transition:transform 900ms var(--expo),opacity 900ms var(--expo);transition-delay:var(--d)}
+.cue{position:absolute;z-index:30;bottom:2rem;left:var(--gutter);display:flex;align-items:center;gap:.75rem;font-size:.8125rem;text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
+.cue::before{content:"";width:2.5rem;height:1px;background:var(--accent)}
+.go .name .ln span{transform:none;opacity:1}
+@media (min-width:640px){.top{flex-direction:row;align-items:flex-start;justify-content:space-between;padding-top:8rem}.roles{font-size:3.25rem}.desc{text-align:right}.port{width:48vw}.name{font-size:min(28rem,27vw)}}
+@media (min-width:1024px){.port{width:36vw}}
+</style>
+<section class="hero" id="top">
+  <div class="top">
+    <h2 class="roles disp" id="roles"><span class="w"><span>Builder</span></span><span class="w"><span>Researcher</span></span><span class="w"><span>Designer</span></span><span class="w"><span>Engineer</span></span></h2>
+    <p class="desc rv" id="desc" style="--t:520ms">B.Tech CSE (AI/ML) at UPES Dehradun. I build medical AI and algorithm-heavy systems, and I'm looking for a Summer 2027 internship in AI/ML or software.</p>
+  </div>
+  <div class="base"></div>
+  <h1 class="name disp" id="name" aria-label="Abhinav Apurv"><span class="ln">Abhinav</span><span class="ln">Apurv</span></h1>
+  <p class="cue rv" id="cue">Scroll to enter</p>
+</section>
+
+<style>
+.mq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:2rem}
+.track{display:flex;width:max-content;flex-wrap:nowrap;animation:marquee 22s linear infinite}
+.track span{display:flex;align-items:center;font-size:3.25rem;line-height:1;white-space:nowrap}
+.track span::after{content:"";margin-inline:2rem;width:.625rem;height:.625rem;border-radius:9999px;background:var(--accent)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style>
+<section class="mq" aria-label="Operating principles"><div class="track" id="track"></div></section>
+
+<style>
+.story{display:grid;gap:3rem}
+.story h2{margin-top:1.5rem;max-width:16ch}
+.story .lead{margin-top:2rem;max-width:46ch}
+.pr li{display:grid;grid-template-columns:auto 1fr;column-gap:1.5rem;border-top:1px solid var(--line);padding:2rem 0}
+.pr li:last-child{border-bottom:1px solid var(--line)}
+.pr .n{color:var(--accent);font-variant-numeric:tabular-nums}
+.pr p{margin-top:.75rem;max-width:44ch;color:var(--muted)}
+@media (min-width:1024px){.story{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gutter)}.story>div{grid-column:span 6}.pr{grid-column:span 6;padding-top:.5rem}}
+</style>
+<section class="sec" id="story">
+  <div class="story">
+    <div>
+      <p class="eyebrow">The Story</p>
+      <h2 class="disp h2 split">Real data. Real constraints. Real systems.</h2>
+      <p class="lead rv" style="--t:520ms">I'm a computer science student at UPES Dehradun, specialising in AI and machine learning, from Dumka, Jharkhand. I pick projects that would survive outside a classroom: heart-signal models for hospitals with too few cardiologists, exam planning built on classic algorithms, and interfaces I design myself before I write the code.</p>
+    </div>
+    <ul class="pr" id="pr"></ul>
+  </div>
+</section>
+
+<style>
+.hrow{display:flex;flex-direction:column;gap:1.5rem}
+.hrow h2{margin-top:1.5rem;max-width:14ch}
+.grid-w{margin-top:4rem;display:grid;column-gap:var(--gutter);row-gap:4rem}
+.card .lq{aspect-ratio:16/11;width:100%;border-radius:.125rem}
+.crow{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1.25rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem}
+.crow h3{transition:color 380ms ease-out}
+.card:hover h3{color:var(--accent)}
+.crow p{margin-top:.5rem;max-width:42ch;color:var(--muted)}
+.crow .r{flex:none;text-align:right}
+.oc{margin-top:.5rem;font-weight:500;color:var(--accent)}
+.cat{margin-top:.75rem;letter-spacing:.22em}
+@media (min-width:640px){.hrow{flex-direction:row;align-items:flex-end;justify-content:space-between}}
+@media (min-width:768px){.grid-w{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-w li:nth-child(even){margin-top:6rem}}
+</style>
+<section class="sec" id="work">
+  <div class="hrow">
+    <div><p class="eyebrow">Selected Work</p><h2 class="disp h2 split">The work so far.</h2></div>
+    <p class="lbl" style="letter-spacing:.22em">05 / Projects</p>
+  </div>
+  <ul class="grid-w" id="works"></ul>
+</section>
+
+<style>
+.hrow .h2s{font-size:3.25rem;line-height:1;margin-top:1.5rem}
+.stats{margin-top:4rem;display:grid;border-top:1px solid var(--line)}
+.stats div{display:flex;flex-direction:column;gap:1rem;border-bottom:1px solid var(--line);padding:2.5rem 0}
+.stats dd{font-size:7.5rem;line-height:1;transition:color 340ms ease-out}
+.stats div:hover dd{color:var(--accent)}
+.stats dt{max-width:20ch;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+@media (min-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2n){border-left:1px solid var(--line);padding-left:2rem}}
+@media (min-width:1024px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stats div{padding-block:3rem}.stats div:nth-child(n){border-left:1px solid var(--line);padding-left:2rem}.stats div:nth-child(4n+1){border-left:0;padding-left:0}}
+</style>
+<section class="sec" id="numbers">
+  <div class="hrow"><div><p class="eyebrow">By The Numbers</p><h2 class="disp h2s split">Measured, not claimed.</h2></div></div>
+  <dl class="stats" id="stats"></dl>
+</section>
+
+<style>
+.vg{margin-top:4rem;display:grid;gap:3rem}
+.vl button{width:100%;display:flex;align-items:baseline;gap:1.25rem;border-top:1px solid var(--line);padding:1.75rem 0;text-align:left}
+.vl li:last-child button{border-bottom:1px solid var(--line)}
+.vl .ix{font-size:.8125rem;font-variant-numeric:tabular-nums;letter-spacing:.18em;color:var(--muted);transition:color 340ms}
+.vl .nm{color:var(--muted);transition:color 340ms}
+.vl .ro{margin-top:.25rem}
+.vl .bar{margin-left:auto;align-self:center;height:1px;width:0;background:var(--accent);transition:width 380ms ease-out}
+.vl .on .ix{color:var(--accent)}.vl .on .nm{color:var(--foreground)}.vl .on .bar{width:2.5rem}
+.feat{display:grid;gap:2rem}
+.feat blockquote{order:2}
+.feat .qt{max-width:30ch;font-size:1.75rem;font-weight:500;line-height:1.3;letter-spacing:-.01em}
+.qt .w>span{transform:translateY(18px);transition:transform 520ms var(--quart),opacity 520ms var(--quart);transition-delay:var(--d)}
+.qt.in .w>span{transform:none;opacity:1}
+.feat footer{margin-top:2rem}
+.feat .lq{order:1;aspect-ratio:4/5;width:100%;border-radius:.125rem}
+.feat .ph{opacity:0;transform:scale(1.06);transition:opacity 640ms var(--expo),transform 640ms var(--expo)}
+.feat .ph.in{opacity:1;transform:none}
+@media (min-width:640px){.feat{grid-template-columns:1fr auto;align-items:flex-start}.feat blockquote{order:1}.feat .lq{order:2;width:16rem}}
+@media (min-width:1024px){.vg{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gutter)}.vl{grid-column:span 5}.feat{grid-column:span 7}}
+</style>
+<section class="sec" id="focus">
+  <div class="hrow"><div><p class="eyebrow">Focus</p><h2 class="disp h2s split">Where I go deep.</h2></div></div>
+  <div class="vg">
+    <ul class="vl" id="vl"></ul>
+    <div class="feat">
+      <blockquote><p class="qt" id="qt"></p><footer class="lbl" id="qf"></footer></blockquote>
+      <figure class="lq ph" role="img" aria-label="Focus area visual" data-scale="22" id="vph"><img src="assets/focus-01.webp" alt=""></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.ct h2{margin-top:1.5rem;max-width:18ch;font-size:5rem;line-height:.95}
+.ct .lead{margin-top:2rem;max-width:44ch}
+.mail{margin-top:3rem;display:inline-flex;align-items:baseline;gap:.75rem;font-size:1.25rem;font-weight:600;letter-spacing:-.01em;overflow-wrap:anywhere;max-width:100%;transition:transform 340ms ease-out,color 340ms ease-out}
+.mail i{font-style:normal;color:var(--accent)}
+.mail:hover,.mail:focus-visible{transform:translateX(14px);color:var(--accent)}
+.fbar{margin-top:var(--section);border-top:1px solid var(--line);padding:3rem 0;display:grid;gap:2.5rem}
+.sig{font-size:3.25rem;line-height:1}
+.soc a{position:relative;display:inline-flex;align-items:center;color:var(--muted);transition:color 340ms}
+.soc a::before{content:"";height:1px;width:0;background:var(--accent);margin-right:0;transition:width 340ms,margin 340ms}
+.soc a:hover{color:var(--foreground)}.soc a:hover::before{width:1.5rem;margin-right:.75rem}
+.soc li+li{margin-top:.5rem}
+@media (min-width:640px){.ct h2{font-size:7.5rem;line-height:.92}.mail{gap:1rem;font-size:min(4.5rem,5vw)}}
+@media (min-width:1024px){.fbar{grid-template-columns:repeat(12,minmax(0,1fr))}.fbar>:first-child{grid-column:span 6}.fbar>:nth-child(2),.fbar>:nth-child(3){grid-column:span 3}.fbar>:nth-child(3){text-align:right}}
+</style>
+<footer class="ct" id="contact" style="padding:var(--section) var(--gutter) 0">
+  <p class="eyebrow">Let's Build</p>
+  <h2 class="disp split">Got a hard problem for a summer intern?</h2>
+  <p class="lead rv" style="--t:520ms">I'm looking for a Summer 2027 internship in AI/ML or software development. Send me the problem, and I'll reply to every message.</p>
+  <a class="mail" href="mailto:abhinavapoorva2007@gmail.com">abhinavapoorva2007@gmail.com<i>↗</i></a>
+  <div class="fbar">
+    <div><p class="sig disp">Abhinav Apurv</p><p class="eyebrow" style="margin-top:1rem">Designed &amp; built in Dehradun.</p></div>
+    <nav aria-label="Social"><ul class="soc">
+      <li><a href="https://www.linkedin.com/in/abhinav-apurv-00b26a226" target="_blank" rel="noreferrer noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/ABHINAVAPOORVA" target="_blank" rel="noreferrer noopener">GitHub</a></li>
+      <li><a href="assets/Abhinav_Apurv_Resume.pdf" target="_blank" rel="noreferrer noopener">Résumé</a></li>
+    </ul></nav>
+    <p class="lbl">© 2026 Abhinav Apurv</p>
+  </div>
+</footer>
+</main>
+
+<style>
+.lq{position:relative;overflow:hidden;background:var(--surface);margin:0}
+.lq.bare{background:none}
+.lq>svg.f{position:absolute;width:0;height:0}
+.lq img,.lq video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lq video{opacity:0;transition:opacity 400ms}
+.lq video.ok{opacity:1}
+.lq .phl{position:absolute;inset:0;display:grid;place-items:center;padding:1.5rem;text-align:center;background:radial-gradient(130% 130% at 30% 15%,var(--surface-2),var(--background));font-family:var(--font-display);text-transform:uppercase;font-size:2.25rem;line-height:1;color:#2c2c31;opacity:0}
+.lq.empty .phl{opacity:1}
+.lq.empty img{display:none}
+.lq .veil{position:absolute;inset:0;background:var(--background);mix-blend-mode:color;opacity:.88;transition:opacity 380ms ease-out;pointer-events:none}
+.lq .glow{position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,color-mix(in srgb,var(--accent) 35%,transparent) 50%,transparent 70%);opacity:0;transition:opacity 340ms ease-out;pointer-events:none}
+.lq .vig{position:absolute;inset:0;background:radial-gradient(120% 120% at 50% 120%,color-mix(in srgb,#08080a 70%,transparent),transparent 60%);pointer-events:none}
+.lq .veil,.lq .glow{display:none}
+.lq img{transition:transform 700ms var(--expo)}
+.lq.hov img{transform:scale(1.035)}
+</style>
+
+<script type="importmap">{"imports":{"lenis":"https://cdn.jsdelivr.net/npm/lenis@1.3.19/dist/lenis.mjs"}}</script>
+<script>
+{
+const FONT_BASE=16,BASE_W=1920,COEF=.6666;
+const applyAdaptiveGrid=()=>{const w=innerWidth;const red=((BASE_W-w)/BASE_W)*100*COEF;const s=FONT_BASE-(FONT_BASE*red)/100;if(s>FONT_BASE)document.documentElement.style.fontSize=s+"px";else document.documentElement.style.removeProperty("font-size")};
+applyAdaptiveGrid();addEventListener("resize",applyAdaptiveGrid);
+}
+</script>
+<script type="module">
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lenis=null;
+try{const m=await import("lenis");lenis=new m.default({smoothWheel:true});window.lenis=lenis;const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}catch(e){}
+
+/* ---------- content ---------- */
+const WORDS=["Signal Over Noise","Ship Real Systems","Algorithms First","Build For Impact","Learn Relentlessly"];
+const PRINCIPLES=[
+["No toy projects","If it only works on a demo dataset, it isn't finished. I scope every project around a real bottleneck, then build until it holds up."],
+["Public data, real constraints","Open datasets like PTB-XL and PhysioNet, with the limits of low-resource hospitals baked in from day one."],
+["Algorithms before frameworks","Graph colouring, shortest paths, dynamic programming. Knowing why the method works beats knowing which library calls it."],
+["Design is part of the build","I sketch the interface in Figma before I write the code, so the system ends up usable as well as correct."]];
+/* EDIT: confirm years and outcomes; add your Higgsfield stills as assets/work-0N.webp */
+const WORK=[
+["OmniCardia-Edge","Medical AI · PBL team project","2026","AUROC 0.9486","A federated ECG model for high-volume hospitals: a ResNet classifier, artifact-aware signal quality, and training across sites without sharing patient data."],
+["ExamShield","AI monitoring + planning","2026","30 algorithms","An exam monitoring and planning system with a glass UI, powered by 30 classic algorithms, from greedy graph colouring and Dijkstra to KMP and 0/1 knapsack."],
+["CareTrace","Agentic AI · Tech Zephyr 4.0 hackathon","2026","Unsafe Rx blocked","An agentic clinical documentation workflow over 20,000 synthetic patients. A guideline check blocks an unsafe prescription, rewrites the draft and requires clinician sign-off, with every step in an audit log."],
+["NASA Space Intelligence","Python · PyQt6 · MongoDB","2026","7-tab dashboard","A desktop mission-control app for near-Earth asteroids and Kepler exoplanets, with live NASA APIs, threat scoring and an Earth-centric 3D close-approach view."],
+["LegalLink36","C++17 · Algorithms","2026","34 algorithms","Legal evidence search and case linkage in C++: phrase search across records, shortest citation paths between cases, and evidence review under a time budget."]];
+const STATS=[["0.9486","Macro AUROC, internal validation"],["4.1M","Parameters in my ECG classifier"],["30","Classic algorithms powering ExamShield"],["2029","Graduating, B.Tech CSE (AI/ML)"]];
+const FOCUS=[
+["Medical AI","ECG · biosignals · federated learning","A model that only works inside one hospital's data isn't medicine. I'm building ECG systems that learn across sites and still run on cheap hardware.","assets/focus-01.webp"],
+["Algorithms","Graphs · greedy · dynamic programming","The fastest fix is usually the right algorithm. ExamShield runs on 30 of them, and its whole timetable comes from one well-placed graph colouring.","assets/focus-02.webp"],
+["Design & Web","Figma · HTML · CSS","I care how it feels as much as how it scores. Every project ships with an interface I designed myself.","assets/focus-03.webp"]];
+
+/* ---------- render ---------- */
+$("#track").innerHTML=[...WORDS,...WORDS].map(w=>`<span class="disp">${esc(w)}</span>`).join("");
+$("#pr").innerHTML=PRINCIPLES.map((p,i)=>`<li class="rv" style="--y:40px;--d:${i*90}ms"><span class="h3 n">0${i+1}</span><div><h3 class="h3">${esc(p[0])}</h3><p>${esc(p[1])}</p></div></li>`).join("");
+$("#works").innerHTML=WORK.map((v,i)=>`<li class="rv" style="--y:60px;--t:620ms;--d:${i%2?120:0}ms"><article class="card"><figure class="lq" role="img" aria-label="${esc(v[0])}" data-scale="28"><img src="assets/work-0${i+1}.webp" alt=""><span class="phl">${esc(v[0])}</span></figure><div class="crow"><div><h3 class="h3">${esc(v[0])}</h3><p>${esc(v[4])}</p></div><div class="r"><p class="lbl">${esc(v[2])}</p><p class="lbl oc">${esc(v[3])}</p></div></div><p class="lbl cat">${esc(v[1])}</p></article></li>`).join("");
+$("#stats").innerHTML=STATS.map((s,i)=>`<div class="rv" style="--y:40px;--d:${i*110}ms"><dd class="disp">${esc(s[0])}</dd><dt>${esc(s[1])}</dt></div>`).join("");
+$("#vl").innerHTML=FOCUS.map((f,i)=>`<li><button data-i="${i}" type="button"><span class="ix">0${i+1}</span><span><span class="h3 nm" style="display:block">${esc(f[0])}</span><span class="lbl ro" style="display:block">${esc(f[1])}</span></span><span class="bar"></span></button></li>`).join("");
+
+/* ---------- split text ---------- */
+const wrapWords=el=>{el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>`<span class="w"><span>${esc(w)}</span></span>`).join(" ")};
+document.querySelectorAll(".split").forEach(wrapWords);
+const lineDelays=(el,stag,base=0)=>{let top=null,li=-1;el.querySelectorAll(".w").forEach(w=>{if(w.offsetTop!==top){top=w.offsetTop;li++}w.firstChild.style.setProperty("--d",base+li*stag+"ms")})};
+
+/* ---------- liquid image ---------- */
+let uid=0;const touch=matchMedia("(hover: none), (max-width: 768px)").matches;
+const liquid=fig=>{
+  const id="lq"+(uid++),max=+fig.dataset.scale||28,bare=fig.classList.contains("bare");
+  fig.insertAdjacentHTML("afterbegin",`<svg class="f" aria-hidden="true"><filter id="${id}"><feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1"/></filter></svg>`);
+  if(!bare){if(!fig.querySelector(".phl"))fig.insertAdjacentHTML("beforeend",`<span class="phl"></span>`);fig.insertAdjacentHTML("beforeend",`<span class="vig"></span><span class="veil"></span><span class="glow"></span>`)}
+  const turb=fig.querySelector("feTurbulence"),disp=fig.querySelector("feDisplacementMap");
+  const img=fig.querySelector("img"),vid=fig.querySelector("video");
+  
+  if(img){const bad=()=>{img.style.display="none";if(!vid||!vid.classList.contains("ok"))fig.classList.add("empty")};img.addEventListener("error",bad);if(img.complete&&!img.naturalWidth&&img.getAttribute("src"))bad();img.addEventListener("load",()=>{img.style.display="";fig.classList.remove("empty")})}
+  if(vid){vid.addEventListener("loadeddata",()=>{vid.classList.add("ok");fig.classList.remove("empty")});vid.addEventListener("error",()=>vid.remove())}
+  if(touch)return;
+  let x=0,v=0,tg=0,run=false;
+  const step=()=>{const dt=1/60;const a=-140*(x-tg)-13*v;v+=a*dt;x+=v*dt;disp.setAttribute("scale",(1+x*(max-1)).toFixed(2));turb.setAttribute("baseFrequency",(0.009+Math.max(0,x)*0.013).toFixed(4));if(Math.abs(x-tg)>1e-3||Math.abs(v)>1e-3)requestAnimationFrame(step);else{run=false;x=tg}};
+  const to=t=>{tg=t;if(!run&&!RM){run=true;requestAnimationFrame(step)}};
+  fig.addEventListener("pointerenter",()=>fig.classList.add("hov"));
+  fig.addEventListener("pointerleave",()=>fig.classList.remove("hov"));
+};
+document.querySelectorAll(".lq").forEach(liquid);
+
+/* ---------- in-view ---------- */
+const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const el=e.target;if(el.classList.contains("split"))lineDelays(el,90);requestAnimationFrame(()=>el.classList.add("in"));io.unobserve(el)}},{threshold:0});
+document.querySelectorAll("main .rv:not(#desc):not(#cue), .split, .ph").forEach(el=>RM?el.classList.add("in"):io.observe(el));
+
+/* ---------- focus selector ---------- */
+const qt=$("#qt"),qf=$("#qf"),vph=$("#vph");let cur=-1;
+const setFocus=i=>{if(i===cur)return;cur=i;const f=FOCUS[i];
+  document.querySelectorAll("#vl button").forEach((b,j)=>b.classList.toggle("on",j===i));
+  qt.classList.remove("in");qt.innerHTML=("“"+f[2]+"”").split(" ").map((w,k)=>`<span class="w"><span style="--d:${k*22}ms">${esc(w)}</span></span>`).join(" ");
+  qf.textContent=f[0]+" — "+f[1];
+  const im=vph.querySelector("img");vph.classList.remove("empty");im.style.display="";im.src=f[3];
+  requestAnimationFrame(()=>requestAnimationFrame(()=>qt.classList.add("in")));};
+$("#vl").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setFocus(+b.dataset.i)});
+$("#vl").addEventListener("mouseover",e=>{const b=e.target.closest("button");if(b)setFocus(+b.dataset.i)});
+$("#vl").addEventListener("focusin",e=>{const b=e.target.closest("button");if(b)setFocus(+b.dataset.i)});
+setFocus(0);
+
+/* ---------- nav ---------- */
+const hdr=$("#hdr"),burger=$("#burger");
+const onScroll=()=>hdr.classList.toggle("solid",scrollY>40);addEventListener("scroll",onScroll,{passive:true});onScroll();if(lenis)lenis.on("scroll",onScroll);
+burger.addEventListener("click",()=>{const o=hdr.classList.toggle("open");burger.setAttribute("aria-expanded",o);burger.setAttribute("aria-label",o?"Close menu":"Open menu")});
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const t=document.querySelector(a.getAttribute("href"));if(!t)return;e.preventDefault();hdr.classList.remove("open");burger.setAttribute("aria-expanded","false");if(lenis)lenis.scrollTo(t);else t.scrollIntoView({behavior:RM?"auto":"smooth"})}));
+
+/* ---------- hero letters ---------- */
+document.querySelectorAll("#name .ln").forEach((ln,l)=>{ln.innerHTML=[...ln.textContent].map((c,i)=>`<span style="--d:${RM?0:2500+l*240+i*52}ms">${esc(c)}</span>`).join("")});
+$("#roles").querySelectorAll(".w>span").forEach((s,i)=>s.style.setProperty("--d",(RM?0:2700+i*80)+"ms"));
+$("#desc").style.setProperty("--d",(RM?0:2900)+"ms");$("#cue").style.setProperty("--d",(RM?0:3400)+"ms");
+requestAnimationFrame(()=>requestAnimationFrame(()=>{$("#top").classList.add("go");$("#roles").classList.add("in");$("#desc").classList.add("in");$("#cue").classList.add("in")}));
+
+/* ---------- preloader ---------- */
+const pre=$("#pre"),cnt=$("#count");
+const finish=()=>{pre.classList.add("done");pre.setAttribute("aria-hidden","true");lenis&&lenis.start()};
+if(RM){finish()}else{
+  lenis&&lenis.stop();scrollTo(0,0);const t0=performance.now();
+  const tick=t=>{const p=Math.min(1,(t-t0)/2000);const e=p<.5?2*p*p*0+p:p;cnt.textContent=Math.round(e*100);if(p<1)requestAnimationFrame(tick);else{pre.classList.add("fade");setTimeout(()=>{pre.classList.add("up");setTimeout(finish,680)},200)}};
+  requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
